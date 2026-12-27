@@ -1,0 +1,8 @@
+{
+  "provider_id": "nvidia_nim",
+  "model_id": "google/gemma-3-12b-it",
+  "event": "provider_withdrawn",
+  "observed_at": "2026-12-26T04:37:50Z",
+  "http_status": 404,
+  "reason": "HTTP 404 model not found (Switchyard key-pinned probe)"
+}

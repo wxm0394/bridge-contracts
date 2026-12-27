@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/wxm0394/bridge-contracts/schema/lifecycle-event.schema.json",
+  "title": "Bridge Contracts: Lifecycle Event v0.1",
+  "description": "Anonymous, secret-free feedback emitted by Switchyard serving/probe failures, consumed by WoolRadar writeback (downgrade/withdraw).",
+  "type": "object",
+  "required": [
+    "provider_id",
+    "model_id",
+    "event",
+    "observed_at",
+    "reason"
+  ],
+  "properties": {
+    "provider_id": {
+      "type": "string"
+    },
+    "model_id": {
+      "type": "string"
+    },
+    "event": {
+      "enum": [
+        "exhausted",
+        "provider_withdrawn",
+        "identity_mismatch",
+        "rate_limited",
+        "expired",
+        "recovered"
+      ]
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "http_status": {
+      "type": "integer"
+    },
+    "reason": {
+      "type": "string"
+    }
+  }
+}

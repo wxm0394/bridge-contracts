@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/wxm0394/bridge-contracts/schema/probe-evidence.schema.json",
+  "title": "Bridge Contracts: Probe Evidence v0.1",
+  "description": "Key-pinned / catalog probe evidence. Produced by Switchyard offers/probe or WoolRadar probe-offers; consumed by WoolRadar merge (key_pinned decisive evidence preserved 7 days). Never contains API keys or bound key names in published form.",
+  "type": "object",
+  "required": [
+    "probed_at",
+    "count",
+    "verified_count",
+    "failed_count",
+    "results"
+  ],
+  "properties": {
+    "probed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "verified_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "failed_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ProbeRecord"
+      }
+    }
+  },
+  "$defs": {
+    "ProbeRecord": {
+      "type": "object",
+      "required": [
+        "offer_id",
+        "provider_id",
+        "model_id",
+        "probed_at",
+        "mode",
+        "catalog_present",
+        "inference_ok",
+        "identity_ok",
+        "http_status",
+        "latency_ms",
+        "suggested_state",
+        "reason"
+      ],
+      "properties": {
+        "offer_id": {
+          "type": "string"
+        },
+        "provider_id": {
+          "type": "string"
+        },
+        "model_id": {
+          "type": "string"
+        },
+        "probed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "mode": {
+          "enum": [
+            "catalog",
+            "key_pinned"
+          ]
+        },
+        "catalog_present": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "inference_ok": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "identity_ok": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "http_status": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "latency_ms": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "suggested_state": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "active",
+            "degraded",
+            "exhausted",
+            "dead",
+            "provider_withdrawn",
+            "expired",
+            null
+          ]
+        },
+        "reason": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
